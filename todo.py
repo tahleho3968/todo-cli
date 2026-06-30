@@ -2,6 +2,20 @@
 
 tasks = []
 
+def add_priority():
+    view_tasks()
+    if not tasks:
+        return
+    try:
+        num = int(input("\n🔢 Enter task number to set priority: "))
+        if 1 <= num <= len(tasks):
+            tasks[num-1]["priority"] = "HIGH"
+            print(f"⭐ '{tasks[num-1]['name']}' marked as HIGH priority!")
+        else:
+            print("❌ Invalid task number")
+    except ValueError:
+        print("❌ Please enter a number")
+
 def show_menu():
     print("\n" + "="*40)
     print("       📋 MY TO-DO LIST")
@@ -11,6 +25,7 @@ def show_menu():
     print("3. Mark task as done")
     print("4. Delete a task")
     print("5. Exit")
+    print("6. Set priority")
     print("-"*40)
 
 def view_tasks():
@@ -70,6 +85,8 @@ while True:
         delete_task()
     elif choice == '5':
         print("\n👋 Goodbye! Have a productive day!")
+    elif choice == '6':
+        add_priority()
         break
     else:
         print("❌ Invalid choice. Please try again.")
